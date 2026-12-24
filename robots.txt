@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farahaldeinishag-svg.github.io/nextgen-systems/sitemap.xml
