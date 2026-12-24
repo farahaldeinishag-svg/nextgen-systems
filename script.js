@@ -15,7 +15,7 @@ const form = document.getElementById('contactForm');
 form?.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  const subject = encodeURIComponent(`طلب مشروع جديد — ${data.get('service')}`);
+  const subject = encodeURIComponent(`طلب عرض سعر مخصص — ${data.get('service')}`);
   const body = encodeURIComponent(`مرحباً KHM — خليك مبسوط للخدمات الرقمية،
 
 الاسم: ${data.get('name')}
@@ -26,7 +26,10 @@ form?.addEventListener('submit', (event) => {
 تفاصيل المشروع:
 ${data.get('message')}
 
-بانتظار تواصلكم، وشكراً لكم.`);
+المتطلبات المهمة: ${data.get('requirements') || 'غير محدد'}
+الإطار الزمني: ${data.get('timeline') || 'غير محدد'}
+
+بانتظار مراجعتكم وارسال عرض السعر المناسب. شكراً لكم.`);
   const companyEmail = 'Farahaldeinishag@gmail.com';
   window.location.href = `mailto:${companyEmail}?subject=${subject}&body=${body}`;
 });
