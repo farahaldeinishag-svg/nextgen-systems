@@ -14,3 +14,89 @@
 @media(max-width:900px){.hero{gap:25px}.cards{grid-template-columns:repeat(2,1fr)}.contactgrid{gap:35px}.intro{gap:35px}}
 @media(max-width:650px){.wrap{width:calc(100% - 36px)}.header{height:70px}.menu{display:block}.header nav{display:none;position:absolute;top:69px;right:0;left:0;background:#fff;padding:18px;flex-direction:column;align-items:stretch;border:1px solid var(--line);box-shadow:0 15px 25px #10233110}.header nav.open{display:flex}.header nav a{padding:7px}.navcta{text-align:center}.hero{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-top:48px;padding-bottom:38px;min-height:0}.hero h1{font-size:clamp(45px,13vw,61px);line-height:1.4}.lead{font-size:13px}.hero-proof{margin-top:27px;gap:8px;font-size:9px}.visual{height:325px;margin:10px -4px 0}.visual:before{width:260px;height:260px}.visual-orbit{width:320px;height:205px}.dashboard{width:calc(100% - 28px);min-height:300px;padding:17px 16px;transform:none}.dash-title h2{font-size:22px}.dash-graphic{height:87px}.float{font-size:9px;padding:8px 10px}.f1{right:0;top:20px}.f2{left:0;bottom:18px}.value-strip{grid-template-columns:1fr;gap:12px;padding-top:17px;padding-bottom:17px}.value-strip>div{font-size:11px}.intro{display:block;padding-top:72px;padding-bottom:75px}.intro>div{margin-top:20px}.services{padding:72px 0}.sectionhead{display:block;margin-bottom:28px}.sectionhead>p{margin-top:12px}.cards{grid-template-columns:1fr;gap:11px}.cards article{min-height:0;padding:21px 19px}.cards h3{margin-top:16px}.process{padding-top:75px;padding-bottom:78px}.steps{grid-template-columns:1fr 1fr;gap:12px}.steps article{padding-top:16px}.contact{padding:72px 0}.contactgrid{grid-template-columns:1fr;gap:28px}.contact h2{font-size:46px}#contactForm{padding:22px 17px}.foot{align-items:flex-start;flex-direction:column;padding-top:22px;padding-bottom:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* KHM interface refinement — December 2026 */
+:root{
+  --green:#117b65;
+  --green2:#e2f2eb;
+}
+html{scroll-padding-top:104px}
+.header{
+  position:sticky;
+  top:0;
+  height:78px;
+  background:rgba(246,247,243,.94);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(225,232,226,.88);
+}
+.header nav{gap:26px}
+.header nav a:not(.navcta){position:relative}
+.header nav a:not(.navcta)::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:-7px;
+  width:0;
+  height:2px;
+  background:var(--green);
+  transition:width .22s ease;
+}
+.header nav a:not(.navcta):hover::after{width:100%}
+.navcta{font-weight:800;box-shadow:0 5px 15px #16866d12}
+.hero{min-height:650px}
+.hero h1{letter-spacing:-.045em}
+.visual:before{
+  background:radial-gradient(circle at 45% 45%,#d8eee2 0,#e6f1e8 48%,rgba(230,241,232,0) 72%);
+}
+.dashboard{
+  box-shadow:0 32px 85px rgba(16,43,56,.22),0 4px 14px rgba(16,43,56,.10);
+}
+.float{box-shadow:0 14px 32px rgba(16,43,56,.13)}
+.cards article{border-radius:11px}
+.cards article.featured{box-shadow:0 18px 40px rgba(16,43,56,.16)}
+.cards article>a{font-weight:800}
+.steps article{position:relative}
+.steps article::after{
+  content:"";
+  display:block;
+  width:34px;
+  height:3px;
+  margin-top:14px;
+  background:var(--green2);
+  border-radius:3px;
+  transition:width .22s ease,background .22s ease;
+}
+.steps article:hover::after{width:64px;background:var(--green)}
+#contactForm{
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 24px 65px rgba(0,0,0,.22);
+}
+#contactForm input,#contactForm textarea,#contactForm select{
+  min-height:44px;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#contactForm input:focus,#contactForm textarea:focus,#contactForm select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(17,123,101,.10);
+  background:#fcfffd;
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid rgba(17,123,101,.35);
+  outline-offset:3px;
+}
+@media(max-width:650px){
+  .header{height:70px}
+  html{scroll-padding-top:82px}
+  .hero{min-height:0}
+  .hero h1{letter-spacing:-.035em}
+  .header nav{top:69px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy{animation:khm-rise .65s ease both}
+  .visual{animation:khm-rise .8s .08s ease both}
+  @keyframes khm-rise{
+    from{opacity:0;transform:translateY(13px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
