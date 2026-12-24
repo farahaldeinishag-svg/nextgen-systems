@@ -75,14 +75,14 @@ form?.addEventListener('submit', async (event) => {
       whatsappLink.href = 'https://wa.me/256758698544?text=' + encodeURIComponent(whatsappMessage);
       whatsappLink.target = '_blank';
       whatsappLink.rel = 'noopener noreferrer';
-      whatsappLink.textContent = 'إرسال تفاصيل الطلب عبر واتساب ↗';
+      whatsappLink.textContent = 'فتح واتساب لإرسال التفاصيل ↗';
       whatsappLink.style.marginTop = '12px';
       formStatus.appendChild(document.createElement('br'));
       formStatus.appendChild(whatsappLink);
     }
   } catch (error) {
     console.error('KHM lead submission failed:', error);
-    if (formStatus) formStatus.textContent = 'لم نتمكن من إرسال الطلب الآن. يرجى المحاولة مرة أخرى أو التواصل معنا عبر البريد الإلكتروني.';
+    if (formStatus) formStatus.textContent = 'لم نتمكن من حفظ الطلب الآن. لم يتم تسجيله؛ يرجى المحاولة مرة أخرى أو التواصل معنا عبر البريد الإلكتروني.';
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
