@@ -1,12 +1,12 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-toggle?.addEventListener('click', () => {
+const menu = document.querySelector('.menu');
+const nav = document.getElementById('nav');
+menu?.addEventListener('click', () => {
   const isOpen = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(isOpen));
+  menu.setAttribute('aria-expanded', String(isOpen));
 });
 nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('open');
-  toggle?.setAttribute('aria-expanded', 'false');
+  menu?.setAttribute('aria-expanded', 'false');
 }));
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
@@ -15,18 +15,18 @@ const form = document.getElementById('contactForm');
 form?.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
-  const subject = encodeURIComponent(`New project enquiry — ${data.get('service')}`);
-  const body = encodeURIComponent(`Hello NextGen Systems,
+  const subject = encodeURIComponent(`طلب مشروع جديد — ${data.get('service')}`);
+  const body = encodeURIComponent(`مرحباً NextGen Systems،
 
-My name: ${data.get('name')}
-Business email: ${data.get('email')}
-Company: ${data.get('company') || 'Not provided'}
-Service required: ${data.get('service')}
+الاسم: ${data.get('name')}
+البريد الإلكتروني: ${data.get('email')}
+الشركة: ${data.get('company') || 'غير محدد'}
+الخدمة المطلوبة: ${data.get('service')}
 
-Project details:
+تفاصيل المشروع:
 ${data.get('message')}
 
-I look forward to hearing from you.`);
+بانتظار تواصلكم، وشكراً لكم.`);
   const companyEmail = 'Farahaldeinishag@gmail.com';
   window.location.href = `mailto:${companyEmail}?subject=${subject}&body=${body}`;
 });
