@@ -18,25 +18,53 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
+// KHM public website: publishable key only. Row Level Security protects lead records.
+const SUPABASE_URL = 'https://tzxsjkcdyiknwdijaiqr.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_QtFdFgAZcnzXzC5vk0lVSg_ED32chcf';
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+
 const form = document.getElementById('contactForm');
-form?.addEventListener('submit', (event) => {
+const formStatus = document.getElementById('formStatus');
+form?.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (!supabaseClient) {
+    if (formStatus) formStatus.textContent = 'تعذر الاتصال بخدمة الطلبات حالياً. يرجى المحاولة لاحقاً أو التواصل عبر البريد الإلكتروني.';
+    return;
+  }
+
   const data = new FormData(form);
-  const subject = encodeURIComponent(`طلب عرض سعر مخصص — ${data.get('service')}`);
-  const body = encodeURIComponent(`مرحباً KHM — خليك مبسوط للخدمات الرقمية،
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalButtonText = submitButton?.textContent;
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'جارٍ إرسال طلبك...';
+  }
+  if (formStatus) formStatus.textContent = 'جارٍ إرسال طلبك بشكل آمن...';
 
-الاسم: ${data.get('name')}
-البريد الإلكتروني: ${data.get('email')}
-الشركة: ${data.get('company') || 'غير محدد'}
-الخدمة المطلوبة: ${data.get('service')}
+  const lead = {
+    name: String(data.get('name') || '').trim(),
+    email: String(data.get('email') || '').trim(),
+    company: String(data.get('company') || '').trim() || null,
+    service: String(data.get('service') || ''),
+    message: String(data.get('message') || '').trim(),
+    requirements: String(data.get('requirements') || '').trim() || null,
+    timeline: String(data.get('timeline') || '').trim() || null
+  };
 
-تفاصيل المشروع:
-${data.get('message')}
-
-المتطلبات المهمة: ${data.get('requirements') || 'غير محدد'}
-الإطار الزمني: ${data.get('timeline') || 'غير محدد'}
-
-بانتظار مراجعتكم وارسال عرض السعر المناسب. شكراً لكم.`);
-  const companyEmail = 'Farahaldeinishag@gmail.com';
-  window.location.href = `mailto:${companyEmail}?subject=${subject}&body=${body}`;
+  try {
+    const { error } = await supabaseClient.from('leads').insert([lead]);
+    if (error) throw error;
+    form.reset();
+    if (formStatus) formStatus.textContent = 'تم استلام طلبك بنجاح. شكراً لثقتك في KHM، سنتواصل معك بعد مراجعة التفاصيل.';
+  } catch (error) {
+    console.error('KHM lead submission failed:', error);
+    if (formStatus) formStatus.textContent = 'لم نتمكن من إرسال الطلب الآن. يرجى المحاولة مرة أخرى أو التواصل معنا عبر البريد الإلكتروني.';
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText || 'إرسال طلب الخدمة ↗';
+    }
+  }
 });
