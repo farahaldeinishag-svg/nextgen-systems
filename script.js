@@ -57,7 +57,29 @@ form?.addEventListener('submit', async (event) => {
     const { error } = await supabaseClient.from('leads').insert([lead]);
     if (error) throw error;
     form.reset();
-    if (formStatus) formStatus.textContent = 'تم استلام طلبك بنجاح. شكراً لثقتك في KHM، سنتواصل معك بعد مراجعة التفاصيل.';
+    if (formStatus) {
+      formStatus.textContent = 'تم استلام طلبك وحفظه بنجاح. لإرسال نسخة من التفاصيل إلى فريق KHM عبر واتساب، اضغط الزر أدناه.';
+      const whatsappMessage = [
+        'طلب خدمة جديد من موقع KHM',
+        '',
+        'الاسم: ' + lead.name,
+        'البريد الإلكتروني: ' + lead.email,
+        'الشركة: ' + (lead.company || 'غير محدد'),
+        'الخدمة: ' + lead.service,
+        'تفاصيل المشروع: ' + lead.message,
+        'المتطلبات: ' + (lead.requirements || 'غير محددة'),
+        'الإطار الزمني: ' + (lead.timeline || 'غير محدد')
+      ].join('\\n');
+      const whatsappLink = document.createElement('a');
+      whatsappLink.className = 'btn';
+      whatsappLink.href = 'https://wa.me/256758698544?text=' + encodeURIComponent(whatsappMessage);
+      whatsappLink.target = '_blank';
+      whatsappLink.rel = 'noopener noreferrer';
+      whatsappLink.textContent = 'إرسال تفاصيل الطلب عبر واتساب ↗';
+      whatsappLink.style.marginTop = '12px';
+      formStatus.appendChild(document.createElement('br'));
+      formStatus.appendChild(whatsappLink);
+    }
   } catch (error) {
     console.error('KHM lead submission failed:', error);
     if (formStatus) formStatus.textContent = 'لم نتمكن من إرسال الطلب الآن. يرجى المحاولة مرة أخرى أو التواصل معنا عبر البريد الإلكتروني.';
