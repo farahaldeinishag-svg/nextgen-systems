@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إدارة KHM</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-wrap{max-width:1100px;margin:3rem auto;padding:1rem}
+.admin-panel{background:#fff;border:1px solid #e3e9e5;border-radius:18px;padding:1.4rem;margin:1rem 0}
+.admin-panel input,.admin-panel select{width:100%;padding:.8rem;margin:.45rem 0 1rem;border:1px solid #ccd7d0;border-radius:9px}
+.admin-btn{background:#0B2038;color:#fff;border:0;border-radius:9px;padding:.8rem 1.2rem;cursor:pointer}
+.admin-btn:disabled{opacity:.5}
+.admin-muted{color:#65736c}
+.lead{border:1px solid #e2e8e3;border-radius:12px;padding:1rem;margin:.8rem 0}
+.lead-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.status{font-size:.85rem;color:#174B82}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="admin-wrap">
+<header><p class="admin-muted">KHM — خليك مبسوط للخدمات الرقمية</p><h1>لوحة إدارة العملاء</h1><p class="admin-muted">مساحة إدارية خاصة. بيانات العملاء لا تظهر إلا للحسابات المخوّلة.</p></header>
+<section id="authPanel" class="admin-panel">
+<h2>تسجيل الدخول</h2>
+<p class="admin-muted">استخدم بريد الإدارة المعتمد.</p>
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" autocomplete="username" value="farahaldeinishag@gmail.com">
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+<button class="admin-btn" id="loginBtn">تسجيل الدخول</button>
+<p id="authStatus" role="status" class="admin-muted">إذا لم تنشئ الحساب بعد، أنشئه من Authentication في لوحة Supabase أولاً.</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="admin-panel">
+<div class="lead-head"><div><h2>طلبات العملاء</h2><p class="admin-muted">عرض الطلبات وتحديث حالتها.</p></div><button class="admin-btn" id="refreshBtn">تحديث</button><button class="admin-btn" id="logoutBtn">تسجيل الخروج</button></div>
+<p id="dashStatus" role="status" class="admin-muted"></p>
+<div id="leads"></div>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const client=window.supabase.createClient('https://tzxsjkcdyiknwdijaiqr.supabase.co','sb_publishable_QtFdFgAZcnzXzC5vk0lVSg_ED32chcf');
+const $=id=>document.getElementById(id);
+const allowedEmail='farahaldeinishag@gmail.com';
+async function showSession(){
+ const {data:{session}}=await client.auth.getSession();
+ if(!session){$('authPanel').classList.remove('hidden');$('dashboard').classList.add('hidden');return;}
+ if((session.user.email||'').toLowerCase()!==allowedEmail){$('authStatus').textContent='هذا البريد غير معتمد لإدارة KHM.';await client.auth.signOut();return;}
+ $('authPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');await loadLeads();
+}
+$('loginBtn').addEventListener('click',async()=>{
+ $('authStatus').textContent='جارٍ التحقق...';$('loginBtn').disabled=true;
+ const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ $('loginBtn').disabled=false;
+ if(error){$('authStatus').textContent='تعذر تسجيل الدخول. تأكد من إنشاء الحساب وكلمة المرور وتأكيد البريد.';return;}
+ await showSession();
+});
+$('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();await showSession();});
+$('refreshBtn').addEventListener('click',loadLeads);
+async function loadLeads(){
+ $('dashStatus').textContent='جارٍ تحميل الطلبات...';$('leads').innerHTML='';
+ const {data,error}=await client.from('leads').select('*').order('created_at',{ascending:false});
+ if(error){$('dashStatus').textContent='لا يمكن عرض الطلبات. قد لا يكون هذا الحساب قد حصل على صلاحية المدير بعد.';return;}
+ $('dashStatus').textContent=data.length+' طلب';
+ if(!data.length){$('leads').textContent='لا توجد طلبات حتى الآن.';return;}
+ for(const lead of data){
+  const card=document.createElement('article');card.className='lead';
+  const head=document.createElement('div');head.className='lead-head';
+  const title=document.createElement('strong');title.textContent=lead.name+' — '+lead.service;
+  const date=document.createElement('span');date.className='admin-muted';date.textContent=new Date(lead.created_at).toLocaleString('ar');
+  head.append(title,date);card.append(head);
+  const details=document.createElement('p');details.textContent='البريد: '+lead.email+(lead.company?' | الشركة: '+lead.company:'');card.append(details);
+  const message=document.createElement('p');message.textContent=lead.message;card.append(message);
+  if(lead.requirements){const req=document.createElement('p');req.textContent='المتطلبات: '+lead.requirements;card.append(req);}
+  if(lead.timeline){const time=document.createElement('p');time.textContent='الإطار الزمني: '+lead.timeline;card.append(time);}
+  const select=document.createElement('select');
+  for(const [v,label] of [['new','جديد'],['reviewing','قيد المراجعة'],['quoted','تم إرسال عرض السعر'],['approved','موافق عليه'],['in_progress','قيد التنفيذ'],['completed','مكتمل'],['cancelled','ملغي']]){
+   const option=document.createElement('option');option.value=v;option.textContent=label;select.append(option);
+  }
+  select.value=lead.status;
+  const save=document.createElement('button');save.className='admin-btn';save.textContent='حفظ الحالة';
+  save.addEventListener('click',async()=>{save.disabled=true;const {error}=await client.from('leads').update({status:select.value,updated_at:new Date().toISOString()}).eq('id',lead.id);save.disabled=false;$('dashStatus').textContent=error?'تعذر تحديث الحالة.':'تم تحديث حالة الطلب.';});
+  card.append(select,save);$('leads').append(card);
+ }
+}
+client.auth.onAuthStateChange(()=>{showSession();});
+showSession();
+</script>
+</body>
+</html>
