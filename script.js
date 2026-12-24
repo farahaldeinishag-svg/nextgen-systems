@@ -16,7 +16,7 @@ form?.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const subject = encodeURIComponent(`طلب مشروع جديد — ${data.get('service')}`);
-  const body = encodeURIComponent(`مرحباً NextGen Systems،
+  const body = encodeURIComponent(`مرحباً KHM — خليك مبسوط للخدمات الرقمية،
 
 الاسم: ${data.get('name')}
 البريد الإلكتروني: ${data.get('email')}
