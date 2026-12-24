@@ -1,6 +1,6 @@
 {
   "name": "خليك مبسوط للخدمات الرقمية",
-  "short_name": "خليك مبسوط",
+  "short_name": "KHM",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,7 +8,7 @@
   "theme_color": "#081426",
   "icons": [
     {
-      "src": "favicon.svg",
+      "src": "khm-icon.svg?v=20261224",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
