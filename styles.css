@@ -100,3 +100,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     to{opacity:1;transform:translateY(0)}
   }
 }
+
+/* Refined KHM identity mark */
+.logo .mark{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:46px;height:40px;border-radius:11px;
+ background:linear-gradient(145deg,#183e50 0%,#071827 100%);
+ color:#a5f4dc;border:1px solid rgba(101,223,192,.38);
+ box-shadow:0 8px 20px rgba(7,24,39,.16),inset 0 1px 0 rgba(255,255,255,.12);
+ font-size:12px;letter-spacing:-.8px;
+}
+.logo .mark::before{
+ content:"";position:absolute;z-index:-1;width:35px;height:35px;
+ left:-12px;top:-17px;border-radius:50%;
+ background:rgba(101,223,192,.2);filter:blur(5px);
+}
+.logo .mark::after{
+ content:"";position:absolute;bottom:4px;left:8px;width:15px;height:2px;
+ border-radius:3px;background:#e7c36a;opacity:.95;
+}
+.brand-label{line-height:1.45}
+.brand-label i{font-size:9px;letter-spacing:.01em;color:#7b8d85}
+@media(max-width:650px){.logo .mark{width:43px;height:37px}}
