@@ -69,7 +69,7 @@ form?.addEventListener('submit', async (event) => {
         'تفاصيل المشروع: ' + lead.message,
         'المتطلبات: ' + (lead.requirements || 'غير محددة'),
         'الإطار الزمني: ' + (lead.timeline || 'غير محدد')
-      ].join('\\n');
+      ].join('\n');
       const whatsappLink = document.createElement('a');
       whatsappLink.className = 'btn';
       whatsappLink.href = 'https://wa.me/256758698544?text=' + encodeURIComponent(whatsappMessage);
