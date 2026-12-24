@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123653"/><stop offset="1" stop-color="#061426"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#91f0d2"/><stop offset="1" stop-color="#35c99f"/></linearGradient></defs>
+<rect width="128" height="128" rx="28" fill="url(#bg)"/>
+<path d="M17 87C26 109 50 119 76 109c17-7 29-20 36-36" fill="none" stroke="#d6a83d" stroke-width="4" stroke-linecap="round"/>
+<path d="M18 77C25 99 46 111 69 104" fill="none" stroke="#36c99f" stroke-width="5" stroke-linecap="round"/>
+<rect x="17" y="17" width="94" height="76" rx="19" fill="#ffffff" fill-opacity=".06" stroke="#6de2c2" stroke-opacity=".28"/>
+<text x="64" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="url(#g)">KHM</text>
+<circle cx="99" cy="29" r="5" fill="#e4b84c"/>
+</svg>
